@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <h1>✦ TIC TAC TOE ✦</h1>
+
+  <!-- Scoreboard -->
+  <div id="scoreboard"></div>
+
+  <!-- Turn label -->
+  <div id="turn-label">— — —</div>
+
+  <!-- Grid -->
+  <div id="grid-wrap">
+    <div class="container" id="grid"></div>
+    <svg id="strike-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <line id="strike-line" x1="0" y1="0" x2="0" y2="0" />
+    </svg>
+  </div>
+
+  <div class="btn-row">
+    <button id="home-btn">Home</button>
+    <button id="restart">Restart Round</button>
+  </div>
+
+  <!-- Win/Draw Popup -->
+  <div class="popup hide" id="result-popup">
+    <p id="message">—</p>
+    <button id="new-game">▶ Next Round</button>
+  </div>
+
+  <!-- Setup Popup -->
+  <div id="setup-popup">
+    <div class="setup-box">
+      <h2>GAME SETUP</h2>
+      <div>
+        <p style="text-align:center;font-size:0.85rem;margin-bottom:8px;opacity:0.85;">How many players?</p>
+        <div class="player-count-row">
+          <button class="count-btn selected" data-count="2">2 Players</button>
+          <button class="count-btn" data-count="3">3 Players</button>
+        </div>
+      </div>
+
+      <!-- Game Mode (hidden for 3 players) -->
+      <div id="mode-section">
+        <p style="text-align:center;font-size:0.85rem;margin-bottom:8px;opacity:0.85;">Game Mode?</p>
+        <div class="player-count-row">
+          <button class="mode-btn selected" data-mode="human">Person A vs Person B</button>
+          <button class="mode-btn" data-mode="computer">Person vs Bot</button>
+        </div>
+      </div>
+
+      <!-- Difficulty (shown only in CPU mode) -->
+      <div id="difficulty-section" style="display:none;">
+        <p style="text-align:center;font-size:0.85rem;margin-bottom:8px;opacity:0.85;">CPU Difficulty?</p>
+        <div class="player-count-row">
+          <button class="diff-btn" data-diff="easy">🎲 Easy</button>
+          <button class="diff-btn selected" data-diff="hard">🧠 Hard</button>
+        </div>
+      </div>
+
+      <div id="name-fields"></div>
+      <button id="start-btn">START GAME</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
